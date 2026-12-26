@@ -1,0 +1,43 @@
+plugins {
+	id 'net.fabricmc.fabric-loom' version "${loom_version}"
+}
+
+group = 'com.flt'
+version = mod_version
+
+repositories {
+	maven {
+		url = 'https://api.modrinth.com/maven'
+		content { includeModule 'maven.modrinth', 'TQTTVgYE' }
+	}
+}
+
+dependencies {
+	minecraft "com.mojang:minecraft:${minecraft_version}"
+	implementation "net.fabricmc:fabric-loader:${loader_version}"
+	implementation "maven.modrinth:TQTTVgYE:${carpet_version}"
+}
+
+java {
+	toolchain.languageVersion = JavaLanguageVersion.of(java_version)
+	withSourcesJar()
+}
+
+def metadata = [
+	version: mod_version,
+	minecraft: minecraft_version,
+	loader: loader_version,
+	carpet: carpet_version,
+	java: java_version
+]
+
+processResources {
+	inputs.properties(metadata)
+	filesMatching('fabric.mod.json') { expand(metadata) }
+}
+
+tasks.withType(Jar).configureEach {
+	archiveBaseName = rootProject.name
+	archiveVersion = "v${mod_version}-mc${minecraft_version}"
+	from(['LICENSE', 'COPYING']) { into 'META-INF/carpet-flt-addition' }
+}

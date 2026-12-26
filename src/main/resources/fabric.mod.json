@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "carpet-flt-addition",
+  "version": "${version}",
+  "name": "Carpet FLT Addition",
+  "description": "Carpet extension for FLT.",
+  "authors": ["LingFeng23314"],
+  "license": "LGPL-3.0-or-later",
+  "environment": "*",
+  "entrypoints": {
+    "main": ["com.flt.carpetaddition.entrypoint.FltInitializer"]
+  },
+  "depends": {
+    "fabricloader": ">=${loader}",
+    "minecraft": "${minecraft}",
+    "java": ">=${java}",
+    "carpet": ">=${carpet}"
+  }
+}

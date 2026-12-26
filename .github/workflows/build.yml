@@ -1,0 +1,78 @@
+name: Build
+
+on:
+  workflow_dispatch:
+    inputs:
+      keep_jar:
+        description: Keep the verified JAR for a stable version tag
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      - name: Read Java version
+        id: jdk
+        run: grep -E '^java_version=[0-9]+$' gradle.properties >> "$GITHUB_OUTPUT"
+
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: ${{ steps.jdk.outputs.java_version }}
+
+      - name: Build with Gradle
+        run: sh ./gradlew --no-daemon clean build
+
+      - name: Verify mod metadata and checksum
+        id: verify
+        run: |
+          python3 - <<'PY'
+          import hashlib
+          import json
+          import os
+          from pathlib import Path
+          from zipfile import ZipFile
+
+          properties = dict(line.strip().split("=", 1)
+                            for line in Path("gradle.properties").read_text().splitlines()
+                            if "=" in line and not line.lstrip().startswith("#"))
+          version = properties["mod_version"]
+          mc = properties["minecraft_version"]
+          name = f"carpet-flt-addition-v{version}-mc{mc}.jar"
+          jars = [p for p in Path("build/libs").glob("*.jar") if not p.name.endswith("-sources.jar")]
+          if len(jars) != 1 or jars[0].name != name:
+              raise SystemExit(f"Expected {name}, found {jars}")
+          jar = jars[0]
+          with ZipFile(jar) as archive:
+              mod = json.loads(archive.read("fabric.mod.json"))
+              if (mod["id"], mod["version"], mod["depends"]["minecraft"]) != ("carpet-flt-addition", version, mc):
+                  raise SystemExit("Mod metadata does not match the build")
+              if archive.testzip() is not None:
+                  raise SystemExit("Invalid JAR")
+          ref = os.environ["GITHUB_REF"]
+          if ref.startswith("refs/tags/") and ref != f"refs/tags/v{version}":
+              raise SystemExit("Tag does not match the mod version")
+          digest = hashlib.sha256(jar.read_bytes()).hexdigest()
+          print(f"{digest}  {name}")
+          with open(os.environ["GITHUB_OUTPUT"], "a") as output:
+              print(f"jar={jar}", file=output)
+              print(f"stable={str(ref.startswith('refs/tags/') and '-' not in version).lower()}", file=output)
+          PY
+
+      - name: Keep the tagged JAR for manual review
+        if: inputs.keep_jar && steps.verify.outputs.stable == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: carpet-flt-addition
+          path: ${{ steps.verify.outputs.jar }}
+          if-no-files-found: error
+          retention-days: 7
