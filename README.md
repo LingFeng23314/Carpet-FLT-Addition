@@ -22,7 +22,9 @@ An extension mod for [Carpet](https://github.com/gnembon/fabric-carpet) (fabric-
 
 ## Rules and Commands
 
-Carpet FLT Addition is being rewritten. The current build registers the extension with Carpet. It adds no rules or commands yet.
+Use `/flt` to check the extension version and active settings. `/flt list` shows all registered rules. The list is empty while the gameplay rules are being rebuilt.
+
+Both commands follow Carpet's command permissions and language setting. You can use them with a vanilla client on a server running the extension.
 
 ## Building from Source
 
