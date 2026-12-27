@@ -37,6 +37,10 @@ Use JDK 25 and the included Gradle Wrapper.
 
 The mod JAR is in `build/libs/`. The `-sources.jar` file contains source code only. See [gradle.properties](gradle.properties) for dependency versions.
 
+`build` runs the JUnit tests and `architectureCheck`. The latter checks module dependencies, server references to client classes, and Mixin registration. Verify actual injections on both dedicated and integrated servers.
+
+Profiling is off by default. To measure FLT rule change notifications, add `-Dflt.profile=carpet` to the game's JVM arguments. When the world closes, the log reports separate main-thread and asynchronous timings in nanoseconds for up to 1,200 recent ticks.
+
 The [Build workflow](.github/workflows/build.yml) runs manually and reports the JAR's SHA-256 checksum. Select a matching stable release tag and enable `keep_jar` to retain the artifact for seven days. The workflow does not publish a release.
 
 ## License
