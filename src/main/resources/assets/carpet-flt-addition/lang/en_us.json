@@ -8,5 +8,9 @@
   "flt.rule.lavaStrider.name": "Lava Strider",
   "flt.rule.lavaStrider.desc": "Players wearing Depth Strider boots move through lava as they do through water. Lava still deals damage.",
   "flt.rule.missingToolsPlus.name": "Glass mining tool",
-  "flt.rule.missingToolsPlus.desc": "Select pickaxe, axe, shovel or hoe to mine glass and glass panes faster. Use #none to disable. Drop requirements stay unchanged."
+  "flt.rule.missingToolsPlus.desc": "Select pickaxe, axe, shovel or hoe to mine glass and glass panes faster. Use #none to disable. Drop requirements stay unchanged.",
+  "flt.rule.leashableMinecarts.name": "Leashable minecarts",
+  "flt.rule.leashableMinecarts.desc": "Use a lead on a minecart to pull it. Interact again to detach the lead. Disabling the rule keeps existing leashes attached.",
+  "flt.rule.limitPillagerPatrolSpawn.name": "Limit pillager patrol spawns",
+  "flt.rule.limitPillagerPatrolSpawn.desc": "Check global and local monster caps for each patrol member. Skip the spawn if counts are unavailable."
 }

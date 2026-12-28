@@ -8,5 +8,9 @@
   "flt.rule.lavaStrider.name": "岩浆探索者",
   "flt.rule.lavaStrider.desc": "穿着附有深海探索者的靴子时，玩家在岩浆中按水中移动方式游动，仍会受到岩浆伤害。",
   "flt.rule.missingToolsPlus.name": "玻璃挖掘工具",
-  "flt.rule.missingToolsPlus.desc": "选择可加速挖掘玻璃和玻璃板的工具。pickaxe 为镐，axe 为斧，shovel 为锹，hoe 为锄，#none 关闭加速。掉落条件不变。"
+  "flt.rule.missingToolsPlus.desc": "选择可加速挖掘玻璃和玻璃板的工具。pickaxe 为镐，axe 为斧，shovel 为锹，hoe 为锄，#none 关闭加速。掉落条件不变。",
+  "flt.rule.leashableMinecarts.name": "矿车可拴绳",
+  "flt.rule.leashableMinecarts.desc": "手持拴绳右键矿车即可牵引，再次右键解绳。关闭后保留已有牵引关系。",
+  "flt.rule.limitPillagerPatrolSpawn.name": "限制灾厄巡逻队生成",
+  "flt.rule.limitPillagerPatrolSpawn.desc": "巡逻队成员生成时遵守所在维度和附近玩家的怪物上限。没有刷怪统计时跳过本次生成。"
 }

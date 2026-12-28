@@ -30,6 +30,8 @@
 | `/flt infinityBowNoArrows true` | 无限弓无箭也能射击。有箭时保留原版弹药优先级和消耗方式。无箭时射出的箭不能在生存模式下拾取。 |
 | `/flt lavaStrider true` | 深海探索者在岩浆中也能提高移动速度，岩浆伤害照常。远端玩家需在客户端安装 FLT 和 Carpet 才能获得加速。 |
 | `/flt missingToolsPlus pickaxe` | 选择镐 `pickaxe`、斧 `axe`、锹 `shovel` 或锄 `hoe` 加速挖掘玻璃和玻璃板。掉落条件不变，`#none` 关闭。 |
+| `/flt leashableMinecarts true` | 手持拴绳右键矿车即可牵引，再次右键解绳。关闭规则后保留已有牵引关系。原版客户端可拴绳、解绳，显示绳线需客户端安装 FLT 和 Carpet。 |
+| `/flt limitPillagerPatrolSpawn true` | 每名巡逻队成员生成前都要检查所在维度和附近玩家的怪物上限。没有刷怪统计时跳过本次生成。 |
 
 布尔规则设为 `false` 即可关闭。要让设置在重启后生效，可用 `/flt setDefault noCreeperGrief true`，按需替换规则名和值。命令沿用 Carpet 的权限和语言设置。
 

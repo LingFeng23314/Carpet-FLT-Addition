@@ -30,6 +30,8 @@ Use `/flt` to check the extension version and active settings. `/flt list` shows
 | `/flt infinityBowNoArrows true` | Infinity bows can fire without ammunition. Existing arrows retain their usual priority and consumption. Survival players cannot pick up arrows created by this rule. |
 | `/flt lavaStrider true` | Depth Strider boots improve movement in lava. Lava still deals damage. Remote players need FLT and Carpet on the client for the movement boost. |
 | `/flt missingToolsPlus pickaxe` | Choose `pickaxe`, `axe`, `shovel` or `hoe` to mine glass and panes faster. Drop requirements stay unchanged. Use `#none` to disable. |
+| `/flt leashableMinecarts true` | Use a lead on a minecart to pull it. Interact again to detach the lead. Disabling the rule keeps existing leashes attached. Vanilla clients can attach and detach leads, but need FLT and Carpet to see the rope. |
+| `/flt limitPillagerPatrolSpawn true` | Each patrol member needs space under both the global and local monster caps. If spawn counts are unavailable, the patrol skips that spawn. |
 
 Set a boolean rule to `false` to disable it. To keep a setting across restarts, use `/flt setDefault noCreeperGrief true` with the desired rule and value. Commands follow Carpet's permissions and language setting.
 

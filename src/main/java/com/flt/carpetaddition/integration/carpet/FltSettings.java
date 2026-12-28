@@ -17,4 +17,10 @@ public final class FltSettings
 
 	@Rule(categories = RuleCategory.SURVIVAL, options = {"#none", "pickaxe", "axe", "shovel", "hoe"})
 	public static String missingToolsPlus = "#none";
+
+	@Rule(categories = RuleCategory.SURVIVAL)
+	public static boolean leashableMinecarts = false;
+
+	@Rule(categories = RuleCategory.SURVIVAL)
+	public static boolean limitPillagerPatrolSpawn = false;
 }
