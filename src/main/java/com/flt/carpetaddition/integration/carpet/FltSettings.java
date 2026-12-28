@@ -1,0 +1,14 @@
+// SPDX-License-Identifier: LGPL-3.0-or-later
+package com.flt.carpetaddition.integration.carpet;
+
+import carpet.api.settings.Rule;
+import carpet.api.settings.RuleCategory;
+
+public final class FltSettings
+{
+	@Rule(categories = RuleCategory.SURVIVAL)
+	public static boolean noCreeperGrief = false;
+
+	@Rule(categories = RuleCategory.SURVIVAL)
+	public static boolean infinityBowNoArrows = false;
+}

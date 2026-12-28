@@ -1,4 +1,8 @@
 {
   "flt.category.survival": "Survival",
-  "flt.category.command": "Commands"
+  "flt.category.command": "Commands",
+  "flt.rule.noCreeperGrief.name": "Preserve blocks in creeper explosions",
+  "flt.rule.noCreeperGrief.desc": "Normal and charged creepers still deal damage and knockback, but leave blocks intact. TNT is unaffected.",
+  "flt.rule.infinityBowNoArrows.name": "Infinity bows without arrows",
+  "flt.rule.infinityBowNoArrows.desc": "Bows enchanted with Infinity can fire without arrows. Available ammunition is selected and consumed as usual."
 }

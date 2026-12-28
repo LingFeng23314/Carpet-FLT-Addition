@@ -1,4 +1,8 @@
 {
   "flt.category.survival": "生存",
-  "flt.category.command": "命令"
+  "flt.category.command": "命令",
+  "flt.rule.noCreeperGrief.name": "苦力怕不破坏地形",
+  "flt.rule.noCreeperGrief.desc": "普通和高压苦力怕爆炸时保留方块，仍会造成伤害和击退。TNT 不受影响。",
+  "flt.rule.infinityBowNoArrows.name": "无限弓无需箭矢",
+  "flt.rule.infinityBowNoArrows.desc": "附有无限的弓在没有箭时也能射击。有箭时沿用原版的选择和消耗规则。"
 }

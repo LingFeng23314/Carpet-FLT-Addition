@@ -1,0 +1,13 @@
+{
+  "required": true,
+  "package": "com.flt.carpetaddition.mixin",
+  "compatibilityLevel": "JAVA_25",
+  "mixins": [
+    "BowItemMixin",
+    "CreeperMixin",
+    "ServerGamePacketListenerImplMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

@@ -22,9 +22,14 @@ An extension mod for [Carpet](https://github.com/gnembon/fabric-carpet) (fabric-
 
 ## Rules and Commands
 
-Use `/flt` to check the extension version and active settings. `/flt list` shows all registered rules. The list is empty while the gameplay rules are being rebuilt.
+Use `/flt` to check the extension version and active settings. `/flt list` shows all registered rules. Both rules below are off by default.
 
-Both commands follow Carpet's command permissions and language setting. You can use them with a vanilla client on a server running the extension.
+| Enable for the current session | Effect |
+|---|---|
+| `/flt noCreeperGrief true` | Normal and charged creeper explosions leave blocks intact. Damage, knockback and TNT behavior stay unchanged. |
+| `/flt infinityBowNoArrows true` | Infinity bows can fire without ammunition. Existing arrows retain their usual priority and consumption. Survival players cannot pick up arrows created by this rule. |
+
+Replace `true` with `false` to disable a rule. To keep a setting across restarts, use `/flt setDefault noCreeperGrief true` with the desired rule and value. Commands follow Carpet's permissions and language setting. Vanilla clients can use these features on a server running the extension.
 
 ## Building from Source
 

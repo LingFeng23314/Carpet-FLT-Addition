@@ -8,6 +8,7 @@ import carpet.api.settings.SettingsManager;
 import carpet.utils.Translations;
 import com.flt.carpetaddition.core.profiling.TickProfiler;
 import com.flt.carpetaddition.core.profiling.TickProfiler.Module;
+import com.flt.carpetaddition.integration.carpet.FltSettings;
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.commands.CommandSourceStack;
@@ -61,6 +62,7 @@ public final class FltInitializer implements ModInitializer, CarpetExtension
 				}
 			}
 		};
+		this.settings.parseSettingsClass(FltSettings.class);
 	}
 
 	@Override

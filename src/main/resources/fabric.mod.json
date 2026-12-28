@@ -10,6 +10,7 @@
   "entrypoints": {
     "main": ["com.flt.carpetaddition.entrypoint.FltInitializer"]
   },
+  "mixins": ["carpet-flt-addition.mixins.json"],
   "depends": {
     "fabricloader": ">=${loader}",
     "minecraft": "${minecraft}",
