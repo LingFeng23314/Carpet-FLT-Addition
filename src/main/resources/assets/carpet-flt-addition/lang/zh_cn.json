@@ -4,5 +4,9 @@
   "flt.rule.noCreeperGrief.name": "苦力怕不破坏地形",
   "flt.rule.noCreeperGrief.desc": "普通和高压苦力怕爆炸时保留方块，仍会造成伤害和击退。TNT 不受影响。",
   "flt.rule.infinityBowNoArrows.name": "无限弓无需箭矢",
-  "flt.rule.infinityBowNoArrows.desc": "附有无限的弓在没有箭时也能射击。有箭时沿用原版的选择和消耗规则。"
+  "flt.rule.infinityBowNoArrows.desc": "附有无限的弓在没有箭时也能射击。有箭时沿用原版的选择和消耗规则。",
+  "flt.rule.lavaStrider.name": "岩浆探索者",
+  "flt.rule.lavaStrider.desc": "穿着附有深海探索者的靴子时，玩家在岩浆中按水中移动方式游动，仍会受到岩浆伤害。",
+  "flt.rule.missingToolsPlus.name": "玻璃挖掘工具",
+  "flt.rule.missingToolsPlus.desc": "选择可加速挖掘玻璃和玻璃板的工具。pickaxe 为镐，axe 为斧，shovel 为锹，hoe 为锄，#none 关闭加速。掉落条件不变。"
 }

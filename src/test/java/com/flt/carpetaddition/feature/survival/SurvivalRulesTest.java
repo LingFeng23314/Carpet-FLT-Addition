@@ -14,6 +14,7 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.level.Level.ExplosionInteraction;
+import net.minecraft.world.level.block.Blocks;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
@@ -35,6 +36,8 @@ class SurvivalRulesTest
 		infinity = lookup.lookupOrThrow(Registries.ENCHANTMENT).getOrThrow(Enchantments.INFINITY);
 		assertFalse(FltSettings.noCreeperGrief);
 		assertFalse(FltSettings.infinityBowNoArrows);
+		assertFalse(FltSettings.lavaStrider);
+		assertEquals("#none", FltSettings.missingToolsPlus);
 	}
 
 	@AfterEach
@@ -42,6 +45,32 @@ class SurvivalRulesTest
 	{
 		FltSettings.noCreeperGrief = false;
 		FltSettings.infinityBowNoArrows = false;
+		FltSettings.lavaStrider = false;
+		FltSettings.missingToolsPlus = "#none";
+	}
+
+	@Test
+	void glassIncludesEveryColourAndExcludesOtherTransparentBlocks()
+	{
+		assertTrue(SurvivalRules.isGlass(Blocks.GLASS));
+		assertTrue(SurvivalRules.isGlass(Blocks.GLASS_PANE));
+		assertTrue(SurvivalRules.isGlass(Blocks.TINTED_GLASS));
+		assertTrue(Blocks.STAINED_GLASS.asList().stream().allMatch(SurvivalRules::isGlass));
+		assertTrue(Blocks.STAINED_GLASS_PANE.asList().stream().allMatch(SurvivalRules::isGlass));
+		assertFalse(SurvivalRules.isGlass(Blocks.IRON_BARS));
+		assertFalse(SurvivalRules.isGlass(Blocks.ICE));
+		assertFalse(SurvivalRules.isGlass(Blocks.SEA_LANTERN));
+	}
+
+	@Test
+	void disabledOrUnmatchedToolsPreserveOriginalSpeed()
+	{
+		var state = Blocks.GLASS.defaultBlockState();
+		var pickaxe = new ItemStack(Items.DIAMOND_PICKAXE);
+		assertEquals(1.5F, SurvivalRules.glassMiningSpeed(1.5F, pickaxe, state));
+		FltSettings.missingToolsPlus = "axe";
+		assertEquals(1.5F, SurvivalRules.glassMiningSpeed(1.5F, pickaxe, state));
+		assertEquals(1.0F, SurvivalRules.glassMiningSpeed(1.0F, ItemStack.EMPTY, state));
 	}
 
 	@Test

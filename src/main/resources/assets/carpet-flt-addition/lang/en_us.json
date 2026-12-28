@@ -4,5 +4,9 @@
   "flt.rule.noCreeperGrief.name": "Preserve blocks in creeper explosions",
   "flt.rule.noCreeperGrief.desc": "Normal and charged creepers still deal damage and knockback, but leave blocks intact. TNT is unaffected.",
   "flt.rule.infinityBowNoArrows.name": "Infinity bows without arrows",
-  "flt.rule.infinityBowNoArrows.desc": "Bows enchanted with Infinity can fire without arrows. Available ammunition is selected and consumed as usual."
+  "flt.rule.infinityBowNoArrows.desc": "Bows enchanted with Infinity can fire without arrows. Available ammunition is selected and consumed as usual.",
+  "flt.rule.lavaStrider.name": "Lava Strider",
+  "flt.rule.lavaStrider.desc": "Players wearing Depth Strider boots move through lava as they do through water. Lava still deals damage.",
+  "flt.rule.missingToolsPlus.name": "Glass mining tool",
+  "flt.rule.missingToolsPlus.desc": "Select pickaxe, axe, shovel or hoe to mine glass and glass panes faster. Use #none to disable. Drop requirements stay unchanged."
 }

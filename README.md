@@ -22,14 +22,18 @@ An extension mod for [Carpet](https://github.com/gnembon/fabric-carpet) (fabric-
 
 ## Rules and Commands
 
-Use `/flt` to check the extension version and active settings. `/flt list` shows all registered rules. Both rules below are off by default.
+Use `/flt` to check the extension version and active settings. `/flt list` shows all registered rules. The rules below are off by default.
 
 | Enable for the current session | Effect |
 |---|---|
 | `/flt noCreeperGrief true` | Normal and charged creeper explosions leave blocks intact. Damage, knockback and TNT behavior stay unchanged. |
 | `/flt infinityBowNoArrows true` | Infinity bows can fire without ammunition. Existing arrows retain their usual priority and consumption. Survival players cannot pick up arrows created by this rule. |
+| `/flt lavaStrider true` | Depth Strider boots improve movement in lava. Lava still deals damage. Remote players need FLT and Carpet on the client for the movement boost. |
+| `/flt missingToolsPlus pickaxe` | Choose `pickaxe`, `axe`, `shovel` or `hoe` to mine glass and panes faster. Drop requirements stay unchanged. Use `#none` to disable. |
 
-Replace `true` with `false` to disable a rule. To keep a setting across restarts, use `/flt setDefault noCreeperGrief true` with the desired rule and value. Commands follow Carpet's permissions and language setting. Vanilla clients can use these features on a server running the extension.
+Set a boolean rule to `false` to disable it. To keep a setting across restarts, use `/flt setDefault noCreeperGrief true` with the desired rule and value. Commands follow Carpet's permissions and language setting.
+
+Vanilla clients can join and use server-side features. For the full glass mining speed, install FLT and Carpet on the client too. With a vanilla client, server-side acceleration can still break glass instantly when the tool is fast enough.
 
 ## Building from Source
 

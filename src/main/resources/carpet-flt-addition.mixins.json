@@ -5,6 +5,8 @@
   "mixins": [
     "BowItemMixin",
     "CreeperMixin",
+    "ItemStackMixin",
+    "LivingEntityMixin",
     "ServerGamePacketListenerImplMixin"
   ],
   "injectors": {

@@ -22,14 +22,18 @@
 
 ## 规则与命令
 
-使用 `/flt` 查看扩展版本和已更改的规则，使用 `/flt list` 查看全部规则。以下两条规则默认关闭。
+使用 `/flt` 查看扩展版本和已更改的规则，使用 `/flt list` 查看全部规则。以下规则默认关闭。
 
 | 本次开服启用 | 效果 |
 |---|---|
 | `/flt noCreeperGrief true` | 普通和高压苦力怕爆炸不破坏方块，伤害和击退不变，TNT 不受影响。 |
 | `/flt infinityBowNoArrows true` | 无限弓无箭也能射击。有箭时保留原版弹药优先级和消耗方式。无箭时射出的箭不能在生存模式下拾取。 |
+| `/flt lavaStrider true` | 深海探索者在岩浆中也能提高移动速度，岩浆伤害照常。远端玩家需在客户端安装 FLT 和 Carpet 才能获得加速。 |
+| `/flt missingToolsPlus pickaxe` | 选择镐 `pickaxe`、斧 `axe`、锹 `shovel` 或锄 `hoe` 加速挖掘玻璃和玻璃板。掉落条件不变，`#none` 关闭。 |
 
-将 `true` 改为 `false` 即可关闭。要让设置在重启后生效，可用 `/flt setDefault noCreeperGrief true`，按需替换规则名和值。命令沿用 Carpet 的权限和语言设置，服务端安装扩展后原版客户端也可使用。
+布尔规则设为 `false` 即可关闭。要让设置在重启后生效，可用 `/flt setDefault noCreeperGrief true`，按需替换规则名和值。命令沿用 Carpet 的权限和语言设置。
+
+原版客户端可以加入并使用服务端功能。要获得完整的玻璃挖掘加速，客户端也需安装 FLT 和 Carpet。工具速度达到瞬挖条件时，原版客户端仍可由服务端直接破坏玻璃。
 
 ## 从源码构建
 
