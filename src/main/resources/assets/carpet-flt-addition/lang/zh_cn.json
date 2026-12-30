@@ -12,5 +12,9 @@
   "flt.rule.leashableMinecarts.name": "矿车可拴绳",
   "flt.rule.leashableMinecarts.desc": "手持拴绳右键矿车即可牵引，再次右键解绳。关闭后保留已有牵引关系。",
   "flt.rule.limitPillagerPatrolSpawn.name": "限制灾厄巡逻队生成",
-  "flt.rule.limitPillagerPatrolSpawn.desc": "巡逻队成员生成时遵守所在维度和附近玩家的怪物上限。没有刷怪统计时跳过本次生成。"
+  "flt.rule.limitPillagerPatrolSpawn.desc": "巡逻队成员生成时遵守所在维度和附近玩家的怪物上限。没有刷怪统计时跳过本次生成。",
+  "flt.rule.grindstoneEnchantmentDuplication.name": "砂轮附魔复制",
+  "flt.rule.grindstoneEnchantmentDuplication.desc": "砂轮两个输入槽各放一件物品时，将下槽附魔（含诅咒）复制到上槽，无需经验。直接取回上槽物品或关闭界面即可保留附魔。结果槽仍按原版处理。",
+  "flt.rule.forceCommandFeedback.name": "强制命令反馈",
+  "flt.rule.forceCommandFeedback.desc": "将 send_command_feedback 锁定为 true，忽略对它的修改。关闭本规则后恢复存档原值。"
 }

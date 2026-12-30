@@ -18,6 +18,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.enchantment.Enchantment;
+import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.level.Level.ExplosionInteraction;
 import net.minecraft.world.level.block.Blocks;
@@ -47,6 +48,7 @@ class SurvivalRulesTest
 		assertEquals("#none", FltSettings.missingToolsPlus);
 		assertFalse(FltSettings.leashableMinecarts);
 		assertFalse(FltSettings.limitPillagerPatrolSpawn);
+		assertFalse(FltSettings.grindstoneEnchantmentDuplication);
 	}
 
 	@AfterEach
@@ -58,6 +60,28 @@ class SurvivalRulesTest
 		FltSettings.missingToolsPlus = "#none";
 		FltSettings.leashableMinecarts = false;
 		FltSettings.limitPillagerPatrolSpawn = false;
+		FltSettings.grindstoneEnchantmentDuplication = false;
+	}
+
+	@Test
+	void grindstoneUsesTheCraftingEnchantmentsOfBooksAndTools()
+	{
+		var book = new ItemStack(Items.ENCHANTED_BOOK);
+		var bow = new ItemStack(Items.BOW);
+		EnchantmentHelper.updateEnchantments(book, values -> values.set(infinity, 1));
+		bow.enchant(infinity, 1);
+		assertFalse(SurvivalRules.shouldCopyGrindstoneEnchantments(book));
+		FltSettings.grindstoneEnchantmentDuplication = true;
+		assertTrue(SurvivalRules.shouldCopyGrindstoneEnchantments(book));
+		assertTrue(SurvivalRules.shouldCopyGrindstoneEnchantments(bow));
+		assertFalse(SurvivalRules.shouldCopyGrindstoneEnchantments(new ItemStack(Items.BOOK)));
+		assertFalse(SurvivalRules.shouldCopyGrindstoneEnchantments(new ItemStack(Items.BOW)));
+		// 普通工具上的储存附魔不是砂轮的复制来源。
+		var tool = new ItemStack(Items.IRON_AXE);
+		tool.set(DataComponents.STORED_ENCHANTMENTS, EnchantmentHelper.getEnchantmentsForCrafting(book));
+		assertFalse(SurvivalRules.shouldCopyGrindstoneEnchantments(tool));
+		FltSettings.grindstoneEnchantmentDuplication = false;
+		assertFalse(SurvivalRules.shouldCopyGrindstoneEnchantments(bow));
 	}
 
 	@Test

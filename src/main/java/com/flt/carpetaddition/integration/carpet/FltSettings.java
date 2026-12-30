@@ -23,4 +23,10 @@ public final class FltSettings
 
 	@Rule(categories = RuleCategory.SURVIVAL)
 	public static boolean limitPillagerPatrolSpawn = false;
+
+	@Rule(categories = RuleCategory.SURVIVAL)
+	public static boolean grindstoneEnchantmentDuplication = false;
+
+	@Rule(categories = RuleCategory.COMMAND)
+	public static boolean forceCommandFeedback = false;
 }

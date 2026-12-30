@@ -12,5 +12,9 @@
   "flt.rule.leashableMinecarts.name": "Leashable minecarts",
   "flt.rule.leashableMinecarts.desc": "Use a lead on a minecart to pull it. Interact again to detach the lead. Disabling the rule keeps existing leashes attached.",
   "flt.rule.limitPillagerPatrolSpawn.name": "Limit pillager patrol spawns",
-  "flt.rule.limitPillagerPatrolSpawn.desc": "Check global and local monster caps for each patrol member. Skip the spawn if counts are unavailable."
+  "flt.rule.limitPillagerPatrolSpawn.desc": "Check global and local monster caps for each patrol member. Skip the spawn if counts are unavailable.",
+  "flt.rule.grindstoneEnchantmentDuplication.name": "Grindstone enchantment duplication",
+  "flt.rule.grindstoneEnchantmentDuplication.desc": "With one item in each grindstone input, copy enchantments (including curses) from the bottom item to the top at no XP cost. Take back the top item or close the menu to keep them. The result slot works as usual.",
+  "flt.rule.forceCommandFeedback.name": "Force command feedback",
+  "flt.rule.forceCommandFeedback.desc": "Lock send_command_feedback to true and ignore changes to it. Disabling this rule restores the world's original value."
 }

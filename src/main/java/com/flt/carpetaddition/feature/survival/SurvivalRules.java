@@ -14,6 +14,7 @@ import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.level.Level.ExplosionInteraction;
 import net.minecraft.world.level.block.Block;
@@ -26,6 +27,13 @@ public final class SurvivalRules
 {
 	// 26.3 按装备槽给附魔的属性修饰符加后缀。只认深海探索者，不把其他水中移速加成算进来。
 	private static final Identifier DEPTH_STRIDER_FEET = Identifier.withDefaultNamespace("enchantment.depth_strider/feet");
+
+	public static boolean shouldCopyGrindstoneEnchantments(ItemStack source)
+	{
+		// 附魔书读取储存的附魔，工具读取自身附魔，与砂轮合并时使用的组件一致。
+		return FltSettings.grindstoneEnchantmentDuplication
+				&& !EnchantmentHelper.getEnchantmentsForCrafting(source).isEmpty();
+	}
 
 	public static boolean useWaterMovementInLava(LivingEntity entity)
 	{

@@ -6,9 +6,13 @@
     "AbstractMinecartMixin",
     "BowItemMixin",
     "CreeperMixin",
+    "GameRuleCommandMixin",
+    "GameRulesMixin",
+    "GrindstoneMenuMixin",
     "ItemStackMixin",
     "LivingEntityMixin",
     "MinecartInteractionMixin",
+    "MinecraftGameRuleServiceMixin",
     "PatrolSpawnStateAccessor",
     "PatrolSpawnerMixin",
     "ServerGamePacketListenerImplMixin"
