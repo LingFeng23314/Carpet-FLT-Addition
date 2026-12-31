@@ -16,5 +16,9 @@
   "flt.rule.grindstoneEnchantmentDuplication.name": "砂轮附魔复制",
   "flt.rule.grindstoneEnchantmentDuplication.desc": "砂轮两个输入槽各放一件物品时，将下槽附魔（含诅咒）复制到上槽，无需经验。直接取回上槽物品或关闭界面即可保留附魔。结果槽仍按原版处理。",
   "flt.rule.forceCommandFeedback.name": "强制命令反馈",
-  "flt.rule.forceCommandFeedback.desc": "将 send_command_feedback 锁定为 true，忽略对它的修改。关闭本规则后恢复存档原值。"
+  "flt.rule.forceCommandFeedback.desc": "将 send_command_feedback 锁定为 true，忽略对它的修改。关闭本规则后恢复存档原值。",
+  "flt.rule.villagerTradeSwiftSneak.name": "图书管理员出售迅捷潜行",
+  "flt.rule.villagerTradeSwiftSneak.desc": "图书管理员新生成的随机附魔书交易有机会售卖迅捷潜行。已有交易不变。",
+  "flt.rule.villagerTradeWindBurst.name": "图书管理员出售风爆",
+  "flt.rule.villagerTradeWindBurst.desc": "图书管理员新生成的随机附魔书交易有机会售卖风爆。已有交易不变。"
 }

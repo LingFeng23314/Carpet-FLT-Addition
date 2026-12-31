@@ -16,5 +16,9 @@
   "flt.rule.grindstoneEnchantmentDuplication.name": "Grindstone enchantment duplication",
   "flt.rule.grindstoneEnchantmentDuplication.desc": "With one item in each grindstone input, copy enchantments (including curses) from the bottom item to the top at no XP cost. Take back the top item or close the menu to keep them. The result slot works as usual.",
   "flt.rule.forceCommandFeedback.name": "Force command feedback",
-  "flt.rule.forceCommandFeedback.desc": "Lock send_command_feedback to true and ignore changes to it. Disabling this rule restores the world's original value."
+  "flt.rule.forceCommandFeedback.desc": "Lock send_command_feedback to true and ignore changes to it. Disabling this rule restores the world's original value.",
+  "flt.rule.villagerTradeSwiftSneak.name": "Librarians sell Swift Sneak",
+  "flt.rule.villagerTradeSwiftSneak.desc": "Allow Swift Sneak in newly generated random enchanted book offers from librarians. Existing offers are unchanged.",
+  "flt.rule.villagerTradeWindBurst.name": "Librarians sell Wind Burst",
+  "flt.rule.villagerTradeWindBurst.desc": "Allow Wind Burst in newly generated random enchanted book offers from librarians. Existing offers are unchanged."
 }

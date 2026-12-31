@@ -29,4 +29,10 @@ public final class FltSettings
 
 	@Rule(categories = RuleCategory.COMMAND)
 	public static boolean forceCommandFeedback = false;
+
+	@Rule(categories = RuleCategory.SURVIVAL)
+	public static boolean villagerTradeSwiftSneak = false;
+
+	@Rule(categories = RuleCategory.SURVIVAL)
+	public static boolean villagerTradeWindBurst = false;
 }

@@ -6,6 +6,7 @@
     "AbstractMinecartMixin",
     "BowItemMixin",
     "CreeperMixin",
+    "EnchantRandomlyFunctionMixin",
     "GameRuleCommandMixin",
     "GameRulesMixin",
     "GrindstoneMenuMixin",
